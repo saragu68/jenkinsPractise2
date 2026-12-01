@@ -70,6 +70,20 @@ pipeline {
             }
         }
 
+    stage('Manual Approval') {
+    when {
+        expression {
+            params.environment == 'prod'
+        }
+    }
+
+    steps {
+        input message: 'Approve production deployment?',
+              ok: 'Approve'
+    }
+}
+
+
         stage('Deploy') {
             steps {
                 echo 'Deploying application...'
