@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -23,82 +24,99 @@ pipeline {
 
     environment {
         APP_NAME = 'roboshop'
-        AWS_REGION = 'us-east-1'        
+        AWS_REGION = 'us-east-1'
     }
 
     stages {
 
-       stage('Verify Credentials') {
-    steps {
-        withCredentials([
-            string(
-                credentialsId: 'practice-token',
-                variable: 'API_TOKEN'
-            )
-        ]) {
-            sh '''
-                set +x
-                if [ -n "$API_TOKEN" ]; then
-                    echo "Credentials loaded successfully"
-                else
-                    echo "Credentials missing"
-                    exit 1
-                fi
-            '''
+        stage('Verify Credentials') {
+            steps {
+                withCredentials([
+                    string(
+                        credentialsId: 'practice-token',
+                        variable: 'API_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+                        if [ -n "$API_TOKEN" ]; then
+                            echo "Credentials loaded successfully"
+                        else
+                            echo "Credentials missing"
+                            exit 1
+                        fi
+                    '''
+                }
+            }
         }
-    }
-}
+
         stage('Build') {
             steps {
-                echo "Application:${env.APP_NAME}"
-                echo "Environment:${params.environment}"
+                echo "Application: ${env.APP_NAME}"
+                echo "Environment: ${params.environment}"
                 echo "Region: ${env.AWS_REGION}"
                 echo "Version: ${params.VERSION}"
 
                 echo 'Building the application...'
                 sh 'ls -la'
-            // Replace with your build command, e.g.:
-            // sh 'mvn clean package' or 'npm install'
             }
         }
 
         stage('Test') {
+            when {
+                expression {
+                    params.RUN_TESTS
+                }
+            }
             steps {
                 echo 'Running automated tests...'
-            // Replace with your test command, e.g.:
-            // sh 'mvn test' or 'pytest' or 'npm test'
             }
         }
 
-    stage('Manual Approval') {
-    when {
-        expression {
-            params.environment == 'prod'
+        stage('Manual Approval') {
+            when {
+                expression {
+                    params.environment == 'prod'
+                }
+            }
+            steps {
+                timeout(time: 1, unit: 'MINUTES') {
+                    input message: 'Approve production deployment?',
+                          ok: 'Approve'
+                }
+            }
         }
-    }
-
-    steps {
-        input message: 'Approve production deployment?',
-              ok: 'Approve'
-    }
-}
-
 
         stage('Deploy') {
             steps {
-                echo 'Deploying application...'
-            // Replace with your deployment step, e.g.:
-            // sh './deploy.sh'
+                echo "Deploying application to ${params.environment}"
             }
         }
     }
 
     post {
+        always {
+            echo 'Pipeline execution completed'
+        }
+
         success {
             echo 'Pipeline finished successfully!'
         }
+
         failure {
-            echo 'Pipeline failed—check the stage logs above.'
+            echo 'Pipeline failed - check the logs'
+        }
+
+        aborted {
+            echo 'Pipeline was aborted'
+        }
+
+        unstable {
+            echo 'Pipeline is unstable'
+        }
+
+        cleanup {
+            echo 'Performing cleanup activities'
         }
     }
 }
