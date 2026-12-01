@@ -24,6 +24,22 @@ pipeline {
     environment {
         APP_NAME = 'roboshop'
         AWS_REGION = 'us-east-1'
+        API_TOKEN = credentials('practice-token')
+    }
+
+    stage('verify credentials')
+    {
+        steps {
+            sh...
+            set +x
+            if [ -n "$env.API_TOKEN" ]; then
+            echo "creds loaded"
+            else 
+            echo "!!! NNoooo creds found"
+            exit 1
+          fi 
+          ...
+        }
     }
 
     stages {
@@ -57,7 +73,7 @@ pipeline {
             }
         }
     }
-    
+
 
     post {
         success {
