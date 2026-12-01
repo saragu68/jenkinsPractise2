@@ -23,16 +23,17 @@ pipeline {
 
     environment {
         APP_NAME = 'roboshop'
-        ENVIRONMENT = 'dev'
         AWS_REGION = 'us-east-1'
     }
 
     stages {
         stage('Build') {
             steps {
-                echo "${params.APP_NAME}"
-                echo "${params.ENVIRONMENT}"
-                echo "${params.AWS_REGION}"
+                echo "Application:${env.APP_NAME}"
+                echo "Environment:${params.ENVIRONMENT}"
+                echo "Region: ${env.AWS_REGION}"
+                 echo "Version: ${params.VERSION}"
+
                 echo 'Building the application...'
                 sh 'ls -la'
                 // Replace with your build command, e.g.:
