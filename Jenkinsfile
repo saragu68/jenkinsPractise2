@@ -30,7 +30,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo "Application:${env.APP_NAME}"
-                echo "Environment:${params.ENVIRONMENT}"
+                echo "Environment:${params.environment}"
                 echo "Region: ${env.AWS_REGION}"
                  echo "Version: ${params.VERSION}"
 
