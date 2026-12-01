@@ -30,7 +30,7 @@ pipeline {
     stage('verify credentials')
     {
         steps {
-            sh...
+            sh'''
             set +x
             if [ -n "$env.API_TOKEN" ]; then
             echo "creds loaded"
@@ -38,7 +38,7 @@ pipeline {
             echo "!!! NNoooo creds found"
             exit 1
           fi 
-          ...
+         '''
         }
     }
 
