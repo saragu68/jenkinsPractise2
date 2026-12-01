@@ -4,7 +4,7 @@ pipeline {
     parameters {
         choice(
             name = 'environment',
-            choices ['dev', 'sit', 'prod']
+            choices ['dev', 'sit', 'prod'],
             description: 'Select environment'
         )
 
@@ -13,6 +13,7 @@ pipeline {
             defaultValue: '1.0',
             description: 'Application version'
         )
+
          booleanParam(
             name: 'RUN_TESTS',
             defaultValue: true,
