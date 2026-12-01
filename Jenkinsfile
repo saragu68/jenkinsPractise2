@@ -27,7 +27,12 @@ pipeline {
         API_TOKEN = credentials('practice-token')
     }
 
-    stage('verify credentials')
+    
+
+    stages {
+
+
+        stage('verify credentials')
     {
         steps {
             sh'''
@@ -41,8 +46,6 @@ pipeline {
          '''
         }
     }
-
-    stages {
         stage('Build') {
             steps {
                 echo "Application:${env.APP_NAME}"
