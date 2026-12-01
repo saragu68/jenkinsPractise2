@@ -3,8 +3,8 @@ pipeline {
 
     parameters {
         choice(
-            name = 'environment',
-            choices ['dev', 'sit', 'prod'],
+            name: 'environment',
+            choices: ['dev', 'sit', 'prod'],
             description: 'Select environment'
         )
 
@@ -30,9 +30,9 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                echo "${APP_NAME}"
-                echo "${ENVIRONMENT}"
-                echo "${'us-east-1'}"
+                echo "${params.APP_NAME}"
+                echo "${params.ENVIRONMENT}"
+                echo "${params.AWS_REGION}"
                 echo 'Building the application...'
                 sh 'ls -la'
                 // Replace with your build command, e.g.:
