@@ -4,24 +4,36 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                echo 'Building application'
-                sh 'hostname'
+                echo 'Building the application...'
+                sh 'ls -la'
+                // Replace with your build command, e.g.:
+                // sh 'mvn clean package' or 'npm install'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Testing application'
-                sh 'whoami'
-                sh 'pwd'
+                echo 'Running automated tests...'
+                // Replace with your test command, e.g.:
+                // sh 'mvn test' or 'pytest' or 'npm test'
             }
         }
 
         stage('Deploy') {
             steps {
-                echo 'Deploying application'
-                sh 'df -h'
+                echo 'Deploying application...'
+                // Replace with your deployment step, e.g.:
+                // sh './deploy.sh'
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline finished successfully!'
+        }
+        failure {
+            echo 'Pipeline failed—check the stage logs above.'
         }
     }
 }
