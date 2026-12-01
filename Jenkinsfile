@@ -1,9 +1,18 @@
 pipeline {
     agent any
 
+    environment {
+        APP_NAME = 'roboshop'
+        ENVIRONMENT = 'dev'
+        AWS_REGION = 'us-east-1'
+    }
+
     stages {
         stage('Build') {
             steps {
+                echo "${APP_NAME}"
+                echo "${ENVIRONMENT}"
+                echo "${'us-east-1'}"
                 echo 'Building the application...'
                 sh 'ls -la'
                 // Replace with your build command, e.g.:
