@@ -14,7 +14,7 @@ pipeline {
             description: 'Application version'
         )
 
-         booleanParam(
+        booleanParam(
             name: 'RUN_TESTS',
             defaultValue: true,
             description: 'Run automated tests?'
@@ -23,60 +23,61 @@ pipeline {
 
     environment {
         APP_NAME = 'roboshop'
-        AWS_REGION = 'us-east-1'
-        API_TOKEN = credentials('practice-token')
+        AWS_REGION = 'us-east-1'        
     }
-
-    
 
     stages {
 
-
-        stage('verify credentials')
-    {
-        steps {
-            sh'''
-            set +x
-            if [ -n "$env.API_TOKEN" ]; then
-            echo "creds loaded"
-            else 
-            echo "!!! NNoooo creds found"
-            exit 1
-          fi 
-         '''
+       stage('Verify Credentials') {
+    steps {
+        withCredentials([
+            string(
+                credentialsId: 'practice-token',
+                variable: 'API_TOKEN'
+            )
+        ]) {
+            sh '''
+                set +x
+                if [ -n "$API_TOKEN" ]; then
+                    echo "Credentials loaded successfully"
+                else
+                    echo "Credentials missing"
+                    exit 1
+                fi
+            '''
         }
     }
+}
         stage('Build') {
             steps {
                 echo "Application:${env.APP_NAME}"
                 echo "Environment:${params.environment}"
                 echo "Region: ${env.AWS_REGION}"
-                 echo "Version: ${params.VERSION}"
+                echo "Version: ${params.VERSION}"
 
                 echo 'Building the application...'
                 sh 'ls -la'
-                // Replace with your build command, e.g.:
-                // sh 'mvn clean package' or 'npm install'
+            // Replace with your build command, e.g.:
+            // sh 'mvn clean package' or 'npm install'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Running automated tests...'
-                // Replace with your test command, e.g.:
-                // sh 'mvn test' or 'pytest' or 'npm test'
+            // Replace with your test command, e.g.:
+            // sh 'mvn test' or 'pytest' or 'npm test'
             }
         }
 
         stage('Deploy') {
             steps {
                 echo 'Deploying application...'
-                // Replace with your deployment step, e.g.:
-                // sh './deploy.sh'
+            // Replace with your deployment step, e.g.:
+            // sh './deploy.sh'
             }
         }
     }
-
 
     post {
         success {

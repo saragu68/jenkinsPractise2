@@ -1,8 +1,7 @@
 resource "aws_instance" "createInstance_jk" {
   ami           = var.ami
   instance_type = var.instance_type
-  aws_security_group = aws_security_group.JKpractise.id
-xvda
+  vpc_security_group_ids = [aws_security_group.JKpractise.id]
   tags = {
     Name = "createInstance_jk"
   }
